@@ -1,0 +1,43 @@
+### Create score
+POST {{host}}/api/scores
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=boundary
+
+--boundary
+Content-Disposition: form-data; name="file"; filename="test-score.musicxml"
+Content-Type: application/xml
+
+<?xml version="1.0" encoding="UTF-8"?>
+<score-partwise version="4.0"><work><work-title>Test Score</work-title></work><identification><creator type="composer">Test Composer</creator></identification><part-list><score-part id="P1"><part-name>Music</part-name></score-part></part-list><part id="P1"><measure number="1"><attributes><divisions>1</divisions><key><fifths>0</fifths></key><time><beats>4</beats><beat-type>4</beat-type></time><clef><sign>G</sign><line>2</line></clef></attributes><note><pitch><step>C</step><octave>4</octave></pitch><duration>4</duration><type>whole</type></note></measure></part></score-partwise>
+--boundary--
+
+### Get score by id
+GET {{host}}/api/scores/1
+Authorization: Bearer {{token}}
+
+### Get score file
+GET {{host}}/api/scores/1/file
+Authorization: Bearer {{token}}
+
+### Get scores page
+GET {{host}}/api/scores?ownerId=1&pageNumber=0&pageSize=10
+Authorization: Bearer {{token}}
+
+### Update score
+PUT {{host}}/api/scores/1
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=boundary
+
+--boundary
+Content-Disposition: form-data; name="title"
+
+Moonlight Sonata
+--boundary
+Content-Disposition: form-data; name="composer"
+
+Ludwig van Beethoven
+--boundary--
+
+### Delete score
+DELETE {{host}}/api/scores/1
+Authorization: Bearer {{token}}

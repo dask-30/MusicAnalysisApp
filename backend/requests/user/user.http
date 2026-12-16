@@ -1,0 +1,30 @@
+### Create user
+POST {{host}}/api/users
+Content-Type: application/json
+
+{
+  "username": "user112",
+  "password": "Password123!",
+  "email": "user112@example.com",
+  "userRole": "USER"
+}
+
+### Get user by id
+GET {{host}}/api/users/1
+
+### Get users page
+GET {{host}}/api/users?pageNumber=0&pageSize=10
+
+### Update user
+PUT {{host}}/api/users/2
+Content-Type: application/json
+
+{
+  "username": "user1updated",
+  "password": "NewPassword123!",
+  "email": "updated@example.com",
+  "userRole": "ADMIN"
+}
+
+### Delete user
+DELETE {{host}}/api/users/1

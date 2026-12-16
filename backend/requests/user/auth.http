@@ -1,0 +1,27 @@
+### Register
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "user1",
+  "email": "user1@gmail.com",
+  "password": "Password123!"
+}
+
+### Login with username
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "identifier": "user1",
+  "password": "Password123!"
+}
+
+### Login with email
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "identifier": "user1@gmail.com",
+  "password": "Password123!"
+}
