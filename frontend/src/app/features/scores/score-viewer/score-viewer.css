@@ -1,0 +1,6 @@
+:host { display: flex; flex-direction: column; height: 100%; }
+nav { display: flex; gap: 8px; padding: 8px 56px 8px 16px; }
+.paper { flex: 1; overflow: auto; position: relative; }
+:host ::ng-deep .at-cursor-bar { background: rgba(255, 196, 0, .3); }
+:host ::ng-deep .at-cursor-beat { background: #d00000; width: 3px; }
+:host ::ng-deep .at-highlight * { fill: #d00000; stroke: #d00000; }

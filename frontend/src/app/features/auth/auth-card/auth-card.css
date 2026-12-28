@@ -1,0 +1,6 @@
+:host { min-height: 100dvh; display: grid; place-items: center; overflow: hidden; }
+.wrap { position: relative; width: min(360px, 78vw); margin: 64px 0; }
+.card { position: relative; z-index: 1; background: #fff; border: 2px solid #000; padding: 32px 28px; }
+.note { position: absolute; font-family: 'Noto Music', serif; line-height: 1; user-select: none; pointer-events: none; z-index: 2;}
+.clef { font-size: 130px; left: -48px; top: -40px; z-index: 2; }
+.beam { font-size: 110px; right: -38px; bottom: -34px; transform: rotate(10deg); }

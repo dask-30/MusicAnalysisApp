@@ -1,0 +1,5 @@
+mat-drawer-container { height: 100%; }
+mat-drawer { width: min(360px, 90vw); }
+.add { margin: 16px; }
+.name { border: 0; background: none; padding: 0; font: inherit; cursor: pointer; }
+.arrow { position: absolute; right: 8px; top: 8px; z-index: 10; }

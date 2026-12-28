@@ -18,14 +18,15 @@
           "options": {
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
+            "styles": ["src/material-theme.scss", "src/styles.css"],
+            "externalDependencies": ["@coderline/alphatab"],
+            "index": { "input": "src/index.html", "preloadInitial": false },
             "assets": [
-              {
-                "glob": "**/*",
-                "input": "public"
-              }
-            ],
-            "styles": [
-              "src/styles.css"
+              { "glob": "**/*", "input": "public" },
+              { "glob": "**/*", "input": "node_modules/@coderline/alphatab/dist/font", "output": "font" },
+              { "glob": "sonivox.sf3", "input": "node_modules/@coderline/alphatab/dist/soundfont", "output": "soundfont" },
+              { "glob": "alphaTab.{min.mjs,core.min.mjs,worker.min.mjs,worklet.min.mjs}",
+                "input": "node_modules/@coderline/alphatab/dist", "output": "alphatab" }
             ]
           },
           "configurations": {
@@ -53,6 +54,9 @@
           "defaultConfiguration": "production"
         },
         "serve": {
+          "options": {
+            "proxyConfig": "proxy.conf.json"
+          },
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {

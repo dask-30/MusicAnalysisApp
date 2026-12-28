@@ -1,0 +1,15 @@
+<mat-sidenav-container>
+  <mat-sidenav #menu mode="over">
+    <mat-nav-list>
+      <a mat-list-item routerLink="/" (click)="menu.close()">My scores</a>
+      <button mat-list-item (click)="logout()">Log out</button>
+    </mat-nav-list>
+  </mat-sidenav>
+  <mat-sidenav-content>
+    <mat-toolbar>
+      <button mat-icon-button aria-label="Open menu" (click)="menu.open()"><mat-icon>menu</mat-icon></button>
+      <span>Scores</span>
+    </mat-toolbar>
+    <main><router-outlet /></main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

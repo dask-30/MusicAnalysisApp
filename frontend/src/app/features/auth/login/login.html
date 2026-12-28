@@ -1,0 +1,17 @@
+<app-auth-card>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <h1>Log in</h1>
+    <mat-form-field appearance="outline" floatLabel="always">
+      <mat-label>Username or email</mat-label>
+      <input matInput type="text" formControlName="identifier" placeholder="Your username or email" autocomplete="username">
+    </mat-form-field>
+    <mat-form-field appearance="outline" floatLabel="always">
+      <mat-label>Password</mat-label>
+      <input matInput type="password" formControlName="password" placeholder="Your password" autocomplete="new-password">
+    </mat-form-field>
+    <mat-checkbox formControlName="remember">Remember me</mat-checkbox>
+    @if (error()) { <p role="alert">{{ error() }}</p> }
+    <button mat-flat-button [disabled]="form.invalid">Log in</button>
+    <p>No account yet? <a routerLink="/register">Create one</a></p>
+  </form>
+</app-auth-card>

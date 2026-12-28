@@ -1,0 +1,27 @@
+<app-auth-card>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <h1>Create account</h1>
+    <mat-form-field appearance="outline" floatLabel="always">
+      <mat-label>Username</mat-label>
+      <input matInput type="text" formControlName="username" placeholder="Choose a username" autocomplete="username">
+    </mat-form-field>
+    <mat-form-field appearance="outline" floatLabel="always">
+      <mat-label>Email</mat-label>
+      <input matInput type="email" formControlName="email" placeholder="you@example.com" autocomplete="email">
+    </mat-form-field>
+    <mat-form-field appearance="outline" floatLabel="always" subscriptSizing="dynamic">
+      <mat-label>Password</mat-label>
+      <input matInput type="password" formControlName="password" placeholder="Choose a password" autocomplete="new-password"
+        (focus)="form.controls.password.markAsTouched()">
+      <mat-error>At least one uppercase letter, one digit and one symbol !&#64;#$%^&amp;*()</mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="outline" floatLabel="always">
+      <mat-label>Confirm password</mat-label>
+      <input matInput type="password" formControlName="confirm" placeholder="Repeat your password" autocomplete="new-password">
+    </mat-form-field>
+    @if (form.controls.confirm.dirty && form.hasError('mismatch')) { <p role="alert">Passwords don’t match.</p> }
+    @if (error()) { <p role="alert">{{ error() }}</p> }
+    <button mat-flat-button [disabled]="form.invalid">Create account</button>
+    <p>Already registered? <a routerLink="/login">Log in</a></p>
+  </form>
+</app-auth-card>

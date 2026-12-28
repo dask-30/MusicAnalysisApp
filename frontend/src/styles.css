@@ -1,1 +1,6 @@
-/* You can add global styles to this file, and also import other style files */
+html:root {
+  --mat-sys-primary: #000; --mat-sys-on-primary: #fff;
+  --mat-sys-surface: #fff; --mat-sys-surface-container: #fff;
+  --mat-sys-surface-container-high: #fff; --mat-sys-secondary-container: #e8e8e8;
+}
+html, body { height: 100%; margin: 0; font-family: 'EB Garamond', serif; }

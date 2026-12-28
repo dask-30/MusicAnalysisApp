@@ -1,0 +1,4 @@
+mat-sidenav-container { height: 100dvh; }
+mat-sidenav { width: 240px; }
+mat-toolbar { border-bottom: 1px solid #000; gap: 12px; }
+main { height: calc(100% - 65px); }

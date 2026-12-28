@@ -1,7 +1,6 @@
 package org.example.backend.config.security;
 
 import java.util.List;
-
 import org.example.backend.auth.AuthTokenFilter;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
@@ -25,8 +24,7 @@ public class SecurityConfig {
 
     private final AuthTokenFilter authenticationTokenFilter;
 
-    public SecurityConfig(
-            AuthTokenFilter authenticationTokenFilter) {
+    public SecurityConfig(AuthTokenFilter authenticationTokenFilter) {
         this.authenticationTokenFilter = authenticationTokenFilter;
     }
 
@@ -42,7 +40,8 @@ public class SecurityConfig {
         http.csrf(AbstractHttpConfigurer::disable)
                 .cors(Customizer.withDefaults())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                .authorizeHttpRequests(auth -> auth.requestMatchers("/api/auth/**")
+                .authorizeHttpRequests(auth -> auth.requestMatchers(
+                                "/api/auth/**", "/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html")
                         .permitAll()
                         .requestMatchers("/api/users/**")
                         .hasRole("ADMIN")
@@ -50,8 +49,8 @@ public class SecurityConfig {
                         .hasAnyRole("USER", "ADMIN")
                         .anyRequest()
                         .authenticated())
-                .exceptionHandling(exceptions -> exceptions.authenticationEntryPoint(
-                        new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
+                .exceptionHandling(exceptions ->
+                        exceptions.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
                 .addFilterBefore(authenticationTokenFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();
     }

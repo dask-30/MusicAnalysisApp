@@ -1,0 +1,13 @@
+<h2 mat-dialog-title>{{ score ? 'Edit score' : 'Add score' }}</h2>
+<form [formGroup]="form" (ngSubmit)="save()">
+  <mat-dialog-content>
+    <mat-form-field><mat-label>Title</mat-label><input matInput formControlName="title"></mat-form-field>
+    <mat-form-field><mat-label>Composer</mat-label><input matInput formControlName="composer"></mat-form-field>
+    <label>MusicXML file <input type="file" accept=".mxl,.musicxml,.xml" (change)="pick($event)"></label>
+    @if (error()) { <p role="alert">{{ error() }}</p> }
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" mat-dialog-close>Cancel</button>
+    <button mat-flat-button [disabled]="form.invalid || (!score && !file)">Save score</button>
+  </mat-dialog-actions>
+</form>

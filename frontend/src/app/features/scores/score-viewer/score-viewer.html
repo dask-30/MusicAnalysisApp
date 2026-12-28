@@ -1,0 +1,9 @@
+<nav>
+  <button mat-flat-button [disabled]="!ready()" (click)="toggle()">
+    <mat-icon>{{ playing() ? 'stop' : 'play_arrow' }}</mat-icon>{{ playing() ? 'Stop' : 'Play' }}
+  </button>
+  <button mat-stroked-button [disabled]="!ready()" (click)="restart()">
+    <mat-icon>replay</mat-icon>From the beginning
+  </button>
+</nav>
+<div class="paper" #paper><div #sheet></div></div>
