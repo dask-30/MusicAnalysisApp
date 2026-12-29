@@ -22,6 +22,7 @@ export class ScoreViewer {
   constructor() {
     afterNextRender(() => {
       const api = new alphaTab.AlphaTabApi(this.sheet().nativeElement, {
+        display: { resources: { secondaryGlyphColor: '#000000' } },
         core: { fontDirectory: '/font/' },
         player: {
           enablePlayer: true, enableCursor: true,

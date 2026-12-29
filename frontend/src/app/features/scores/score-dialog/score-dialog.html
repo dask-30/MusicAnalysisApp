@@ -3,11 +3,47 @@
   <mat-dialog-content>
     <mat-form-field><mat-label>Title</mat-label><input matInput formControlName="title"></mat-form-field>
     <mat-form-field><mat-label>Composer</mat-label><input matInput formControlName="composer"></mat-form-field>
-    <label>MusicXML file <input type="file" accept=".mxl,.musicxml,.xml" (change)="pick($event)"></label>
-    @if (error()) { <p role="alert">{{ error() }}</p> }
+
+    <div class="row">
+      <button mat-stroked-button type="button" (click)="mode.set('file'); fileInput.click()">MusicXML / MXL</button>
+      <button mat-stroked-button type="button" (click)="mode.set('photos')">Upload photos</button>
+    </div>
+    <input #fileInput hidden type="file" accept=".mxl,.musicxml,.xml" (change)="pickFile(fileInput)">
+
+    @if (mode() === 'file') {
+      @if (file(); as chosen) {
+        <div class="row">
+          <span>{{ chosen.name }}</span>
+          <button mat-icon-button type="button" aria-label="Remove file" [disabled]="busy()"
+                  (click)="clearFile(fileInput)"><mat-icon>close</mat-icon></button>
+        </div>
+      }
+    } @else {
+      <div class="row">
+        <button mat-button type="button" (click)="gallery.click()"><mat-icon>photo_library</mat-icon>Choose photos</button>
+        <button mat-button type="button" (click)="takePhoto(camera)"><mat-icon>photo_camera</mat-icon>Take photo</button>
+      </div>
+      <input #gallery hidden type="file" accept="image/jpeg,image/png" multiple (change)="addPhotos(gallery)">
+      <input #camera hidden type="file" accept="image/*" capture="environment" (change)="addPhotos(camera)">
+
+      @for (photo of photos(); track photo.url; let i = $index, first = $first, last = $last) {
+        <div class="row">
+          <span>{{ i + 1 }}</span>
+          <img [src]="photo.url" [alt]="'Page ' + (i + 1)">
+          <button mat-icon-button type="button" aria-label="Move up" [disabled]="first" (click)="move(i, -1)"><mat-icon>arrow_upward</mat-icon></button>
+          <button mat-icon-button type="button" aria-label="Move down" [disabled]="last" (click)="move(i, 1)"><mat-icon>arrow_downward</mat-icon></button>
+          <button mat-icon-button type="button" aria-label="Remove page" (click)="remove(photo)"><mat-icon>close</mat-icon></button>
+        </div>
+      }
+    }
   </mat-dialog-content>
+  @if (busy()) {
+    <mat-progress-bar mode="indeterminate" />
+    <p class="status">Saving. Reading photos can take a few minutes.</p>
+  }
+  @if (error()) { <p class="status" role="alert">{{ error() }}</p> }
   <mat-dialog-actions align="end">
-    <button mat-button type="button" mat-dialog-close>Cancel</button>
-    <button mat-flat-button [disabled]="form.invalid || (!score && !file)">Save score</button>
+    <button mat-button type="button" mat-dialog-close [disabled]="busy()">Cancel</button>
+    <button mat-flat-button [disabled]="form.invalid || missingContent || busy()">Save score</button>
   </mat-dialog-actions>
 </form>

@@ -1,0 +1,19 @@
+<app-auth-card>
+  <h1>Account details</h1>
+  <form [formGroup]="form" (ngSubmit)="save()">
+    <mat-form-field appearance="outline">
+      <mat-label>Username</mat-label>
+      <input matInput formControlName="username">
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Email</mat-label>
+      <input matInput type="email" formControlName="email">
+    </mat-form-field>
+    <button mat-flat-button [disabled]="form.invalid || form.pristine">Save changes</button>
+  </form>
+  @if (message()) { <p role="status">{{ message() }}</p> }
+  <div class="actions">
+    <button mat-stroked-button type="button" (click)="changePassword()">Change password</button>
+    <button mat-flat-button type="button" class="danger" (click)="deleteAccount()">Delete account</button>
+  </div>
+</app-auth-card>

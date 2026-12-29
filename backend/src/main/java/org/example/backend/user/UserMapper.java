@@ -2,8 +2,8 @@ package org.example.backend.user;
 
 import org.example.backend.auth.model.RegisterRequestDto;
 import org.example.backend.user.model.User;
-import org.example.backend.user.model.UserRequestDto;
-import org.example.backend.user.model.UserResponseDto;
+import org.example.backend.user.model.dto.UserRequestDto;
+import org.example.backend.user.model.dto.UserResponseDto;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 

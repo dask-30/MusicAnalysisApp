@@ -8,3 +8,7 @@ dataSources/
 dataSources.local.xml
 
 .env
+
+# Python ignored files
+omr-service/.venv/
+omr-service/__pycache__/

@@ -5,7 +5,6 @@ import org.example.backend.exceptions.EntityNotFoundException;
 import org.example.backend.user.UserService;
 import org.example.backend.user.model.User;
 import org.example.backend.user.model.UserRole;
-import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -26,10 +25,10 @@ public class AuthService {
     @Transactional
     public User register(User user) {
         if (userService.existsByUsername(user.getUsername())) {
-            throw new DataIntegrityViolationException("Username already in use!");
+            throw new IllegalArgumentException("Username already in use!");
         }
         if (userService.existsByEmail(user.getEmail())) {
-            throw new DataIntegrityViolationException("Email already in use!");
+            throw new IllegalArgumentException("Email already in use!");
         }
         user.setUserRole(UserRole.USER);
         return userService.addUser(user);

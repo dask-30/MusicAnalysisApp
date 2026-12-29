@@ -1,0 +1,9 @@
+app-auth-card { min-height: 100%; }
+h1 { margin: 0 0 24px; text-align: center; font-weight: 500; }
+form, .actions { display: flex; flex-direction: column; gap: 10px; }
+.actions { margin-top: 24px; padding-top: 24px; border-top: 3px double #000; }
+p { text-align: center; }
+.danger {
+  --mat-button-filled-container-color: #b00020;
+  --mat-button-filled-label-text-color: #fff;
+}

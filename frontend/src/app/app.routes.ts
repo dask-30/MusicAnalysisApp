@@ -9,6 +9,7 @@ export const routes: Routes = [
     loadComponent: () => import('./shared/shell/shell').then(m => m.Shell),
     children: [
       { path: '', loadComponent: () => import('./features/scores/scores/scores').then(m => m.Scores) },
+      { path: 'account', loadComponent: () => import('./features/account/account/account').then(m => m.Account) },
     ],
   },
   { path: '**', redirectTo: '' },

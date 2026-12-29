@@ -8,8 +8,4 @@ import org.springframework.data.jpa.repository.JpaRepository;
 public interface ScoreRepository extends JpaRepository<Score, Long> {
 
     Page<Score> findAllByOwnerId(Long ownerId, Pageable pageable);
-
-    boolean existsByOwnerIdAndChecksum(Long ownerId, String checksum);
-
-    boolean existsByOwnerIdAndChecksumAndIdNot(Long ownerId, String checksum, Long id);
 }

@@ -3,12 +3,10 @@ package org.example.backend.user;
 import java.util.Optional;
 import org.example.backend.exceptions.EntityNotFoundException;
 import org.example.backend.user.model.User;
-import org.springframework.dao.DataIntegrityViolationException;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
+import org.example.backend.utils.security.Ownership;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class UserService {
@@ -21,23 +19,9 @@ public class UserService {
         this.encoder = encoder;
     }
 
-    public Page<User> getUsers(int pageNumber, int pageSize) {
-        Pageable pageable = PageRequest.of(pageNumber, pageSize);
-        return userRepository.findAll(pageable);
-    }
-
     public User getUser(Long id) {
+        Ownership.checkOwnership(id);
         return userRepository.findById(id).orElseThrow(() -> new EntityNotFoundException("User not found!"));
-    }
-
-    public User getUser(String email) {
-        return userRepository.findByEmail(email).orElseThrow(() -> new EntityNotFoundException("User not found!"));
-    }
-
-    public User getUserByUsername(String username) {
-        return userRepository
-                .findByUsername(username)
-                .orElseThrow(() -> new EntityNotFoundException("User not found!"));
     }
 
     public User addUser(User user) {
@@ -48,23 +32,9 @@ public class UserService {
         return userRepository.save(user);
     }
 
-    public User updateUser(Long id, User user) {
-        Optional<User> user1 = userRepository.findById(id);
-
-        if (user1.isEmpty()) {
-            throw new EntityNotFoundException("User not found!");
-        }
-
-        user.setId(user1.get().getId());
-        user.setCreatedAt(user1.get().getCreatedAt());
-        user.setPasswordHash(user1.get().getPasswordHash());
-
-        checkUniqueConstraints(user);
-
-        return userRepository.save(user);
-    }
-
     public void deleteUser(Long id) {
+        Ownership.checkOwnership(id);
+
         Optional<User> user1 = userRepository.findById(id);
 
         if (user1.isEmpty()) {
@@ -110,7 +80,36 @@ public class UserService {
         }
 
         if (!errors.isEmpty()) {
-            throw new DataIntegrityViolationException(errors);
+            throw new IllegalArgumentException(errors);
         }
+    }
+
+    @Transactional
+    public void changePassword(Long id, String oldPassword, String newPassword) {
+        User user = getUser(id); // includes the ownership check
+        if (!encoder.matches(oldPassword, user.getPasswordHash())) {
+            throw new IllegalArgumentException("Old password is incorrect");
+        }
+        user.setPasswordHash(encoder.encode(newPassword));
+        userRepository.save(user);
+    }
+
+    public User loadUserById(Long id) {
+        return userRepository.findById(id).orElseThrow(() -> new EntityNotFoundException("User not found!"));
+    }
+
+    @Transactional
+    public User updateProfile(Long id, String username, String email) {
+        User user = getUser(id); // includes the ownership check
+
+        User probe = new User(); // check before changing the managed entity
+        probe.setId(id);
+        probe.setUsername(username);
+        probe.setEmail(email);
+        checkUniqueConstraints(probe);
+
+        user.setUsername(username);
+        user.setEmail(email);
+        return user;
     }
 }

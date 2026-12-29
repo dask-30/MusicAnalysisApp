@@ -3,11 +3,9 @@ package org.example.backend.score;
 import org.example.backend.exceptions.EntityNotFoundException;
 import org.example.backend.score.model.Score;
 import org.example.backend.user.UserService;
-import org.example.backend.utils.ChecksumUtils;
 import org.example.backend.utils.musicxml.MusicXmlProcessor;
 import org.example.backend.utils.musicxml.ProcessedScore;
 import org.example.backend.utils.security.Ownership;
-import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
@@ -72,24 +70,11 @@ public class ScoreService {
 
     private void applyFile(Score score, byte[] upload, String fileName) {
         ProcessedScore processed = musicXmlProcessor.process(upload);
-        String checksum = ChecksumUtils.sha256(processed.mxl());
-        ensureNotDuplicate(score, checksum);
 
         score.setContent(processed.mxl());
         score.setFileSize((long) processed.mxl().length);
-        score.setChecksum(checksum);
         score.setFileName(toMxlFileName(fileName));
         fillMissingMetadata(score, processed);
-    }
-
-    private void ensureNotDuplicate(Score score, String checksum) {
-        Long ownerId = score.getOwner().getId();
-        boolean duplicate = score.getId() == null
-                ? scoreRepository.existsByOwnerIdAndChecksum(ownerId, checksum)
-                : scoreRepository.existsByOwnerIdAndChecksumAndIdNot(ownerId, checksum, score.getId());
-        if (duplicate) {
-            throw new DataIntegrityViolationException("You already uploaded this score");
-        }
     }
 
     private void fillMissingMetadata(Score score, ProcessedScore processed) {

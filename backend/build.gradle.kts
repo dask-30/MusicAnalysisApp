@@ -64,6 +64,10 @@ dependencies {
 
     // OpenAPI: 3.3.x matches Spring Boot 4.2
     implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.3.1")
+
+    //Flyway
+    implementation("org.springframework.boot:spring-boot-starter-flyway")
+    implementation("org.flywaydb:flyway-database-postgresql")
 }
 
 spotless {

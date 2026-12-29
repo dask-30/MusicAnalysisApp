@@ -4,13 +4,15 @@ import jakarta.persistence.*;
 import java.time.LocalDateTime;
 import lombok.*;
 import org.example.backend.user.model.User;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
-@Table(name = "scores", uniqueConstraints = @UniqueConstraint(columnNames = {"owner_id", "checksum"}))
+@Table(name = "scores")
 public class Score {
 
     @Id
@@ -28,14 +30,12 @@ public class Score {
     @Column(name = "file_size", nullable = false)
     private Long fileSize;
 
-    @Column(length = 64)
-    private String checksum;
-
     @Column(nullable = false)
     private byte[] content;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "owner_id", nullable = false)
+    @OnDelete(action = OnDeleteAction.CASCADE)
     private User owner;
 
     @Column(name = "uploaded_at", nullable = false, updatable = false)

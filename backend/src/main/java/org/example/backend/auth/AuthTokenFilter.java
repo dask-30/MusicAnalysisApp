@@ -36,9 +36,7 @@ public class AuthTokenFilter extends OncePerRequestFilter {
 
             if (jwt != null && jwtService.isTokenValid(jwt)) {
 
-                String email = jwtService.extractEmail(jwt);
-
-                User user = userService.loadUserByEmail(email);
+                User user = userService.loadUserById(jwtService.extractUserId(jwt));
 
                 List<GrantedAuthority> authorities = List.of(
                         new SimpleGrantedAuthority("ROLE_" + user.getUserRole().name()));

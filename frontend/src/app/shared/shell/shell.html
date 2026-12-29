@@ -1,7 +1,11 @@
 <mat-sidenav-container>
-  <mat-sidenav #menu mode="over">
+  <mat-sidenav #menu mode="over" autoFocus="dialog">
     <mat-nav-list>
-      <a mat-list-item routerLink="/" (click)="menu.close()">My scores</a>
+      <a mat-list-item routerLink="/" routerLinkActive #home="routerLinkActive"
+         [routerLinkActiveOptions]="{ exact: true }" [activated]="home.isActive"
+         (click)="menu.close()">My scores</a>
+      <a mat-list-item routerLink="/account" routerLinkActive #account="routerLinkActive"
+         [activated]="account.isActive" (click)="menu.close()">Account details</a>
       <button mat-list-item (click)="logout()">Log out</button>
     </mat-nav-list>
   </mat-sidenav>

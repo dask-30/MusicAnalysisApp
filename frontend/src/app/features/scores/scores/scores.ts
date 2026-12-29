@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, computed } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
@@ -20,6 +20,12 @@ export class Scores {
   private dialog = inject(MatDialog);
   scores = signal<ScoreResponseDto[]>([]);
   selected = signal<ScoreResponseDto | null>(null);
+  query = signal('');
+  filtered = computed(() => {
+    const q = this.query().trim().toLowerCase();
+    return this.scores().filter(s => (s.title ?? '').toLowerCase().includes(q));
+  });
+
 
   constructor() { this.load(); }
 

@@ -1,11 +1,10 @@
 package org.example.backend.score;
 
 import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.media.Content;
-import io.swagger.v3.oas.annotations.tags.Tag;
-import org.springframework.web.bind.annotation.ResponseStatus;
 import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.PositiveOrZero;
@@ -21,6 +20,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.ResponseStatus;
 
 @Tag(name = "Score")
 @RestController
@@ -45,7 +45,7 @@ public class ScoreController {
     public ResponseEntity<Page<ScoreResponseDto>> getScores(
             @RequestParam Long ownerId,
             @RequestParam(defaultValue = "0") @PositiveOrZero(message = "page number must be greater or equal to 0")
-            int pageNumber,
+                    int pageNumber,
             @RequestParam(defaultValue = "10") @Positive(message = "page size must be greater than 0") int pageSize) {
         return ResponseEntity.ok(
                 scoreService.getScores(ownerId, pageNumber, pageSize).map(scoreMapper::toDto));
@@ -60,7 +60,9 @@ public class ScoreController {
     }
 
     @Operation(summary = "Download the score file")
-    @ApiResponse(responseCode = "200", description = "MusicXML file",
+    @ApiResponse(
+            responseCode = "200",
+            description = "MusicXML file",
             content = @Content(mediaType = MXL, schema = @Schema(type = "string", format = "binary")))
     @ApiResponse(responseCode = "404", description = "Score not found", content = @Content)
     @GetMapping(value = "/{id}/file", produces = MXL)
