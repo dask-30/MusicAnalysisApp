@@ -47,6 +47,7 @@ public class OmrController {
             @RequestParam String composer,
             @RequestParam List<MultipartFile> photos)
             throws EntityNotFoundException {
+        scoreService.getScore(id);
         var file = new XmlMultipartFile("score.musicxml", omrClient.recognize(photos));
         var dto = new ScoreRequestDto(title, composer, file);
         return scoreMapper.toDto(scoreService.updateScore(id, scoreMapper.fromDto(dto)));

@@ -5,6 +5,7 @@ import org.example.backend.exceptions.EntityNotFoundException;
 import org.example.backend.user.UserService;
 import org.example.backend.user.model.User;
 import org.example.backend.user.model.UserRole;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -35,12 +36,15 @@ public class AuthService {
     }
 
     public LoginResult login(String identifier, String password) throws EntityNotFoundException {
-        User user = findUser(identifier);
-
-        if (!passwordEncoder.matches(password, user.getPasswordHash())) {
-            throw new IllegalArgumentException("Incorrect password");
+        User user;
+        try {
+            user = findUser(identifier);
+        } catch (EntityNotFoundException e) {
+            throw new BadCredentialsException("Invalid username or password");
         }
-
+        if (!passwordEncoder.matches(password, user.getPasswordHash())) {
+            throw new BadCredentialsException("Invalid username or password");
+        }
         return new LoginResult(user.getId(), jwtService.generateToken(user));
     }
 

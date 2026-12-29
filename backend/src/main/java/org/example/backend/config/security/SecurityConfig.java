@@ -42,7 +42,7 @@ public class SecurityConfig {
                 .cors(Customizer.withDefaults())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth.requestMatchers(
-                                "/api/auth/**", "/v3/api-docs/**", "/swagger-ui/**","/error", "/swagger-ui.html")
+                                "/api/auth/**", "/v3/api-docs/**", "/swagger-ui/**", "/error", "/swagger-ui.html")
                         .permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/users")
                         .hasRole("ADMIN")

@@ -112,11 +112,7 @@ public class GlobalExceptionHandler {
             ResponseStatusException ex, HttpServletRequest request) {
         HttpStatus status = HttpStatus.valueOf(ex.getStatusCode().value());
         ErrorResponse response = new ErrorResponse(
-                LocalDateTime.now(),
-                status.value(),
-                status.getReasonPhrase(),
-                ex.getReason(),
-                request.getRequestURI());
+                LocalDateTime.now(), status.value(), status.getReasonPhrase(), ex.getReason(), request.getRequestURI());
 
         return ResponseEntity.status(status).body(response);
     }

@@ -40,8 +40,7 @@ public class OmrClient {
                     .body(byte[].class);
         } catch (HttpClientErrorException e) {
             if (e.getStatusCode().value() == 422) {
-                throw new ResponseStatusException(HttpStatus.UNPROCESSABLE_CONTENT,
-                        "No readable sheet music found", e);
+                throw new ResponseStatusException(HttpStatus.UNPROCESSABLE_CONTENT, "No readable sheet music found", e);
             }
             throw new ResponseStatusException(HttpStatus.BAD_GATEWAY, "Recognition failed", e);
         } catch (RestClientException e) {
